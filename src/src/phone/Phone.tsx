@@ -21,11 +21,19 @@ const KEYS = [
   ['*', '0', '#'],
 ] as const;
 
-const KEY_HINT: Record<string, string> = {
-  '1': 'oo',
-  '2': 'abc', '3': 'def', '4': 'ghi', '5': 'jkl',
-  '6': 'mno', '7': 'pqrs', '8': 'tuv', '9': 'wxyz',
-  '*': '+', '0': '␣', '#': '⌂',
+const KEY_FACE: Record<string, { left?: string; right?: string }> = {
+  '1': { right: 'oo' },
+  '2': { right: 'abc' },
+  '3': { left: 'def' },
+  '4': { right: 'ghi' },
+  '5': { right: 'jkl' },
+  '6': { left: 'mno' },
+  '7': { right: 'pqrs' },
+  '8': { right: 'tuv' },
+  '9': { left: 'wxyz' },
+  '*': { right: '+' },
+  '0': { right: '␣' },
+  '#': { left: '⌂' },
 };
 
 function mapKeyboard(event: KeyboardEvent): string | null {
@@ -131,6 +139,11 @@ export function Phone() {
       aria-label="Pixel phone. Use the keypad, or the keyboard after focusing the phone."
       onPointerDown={() => rootRef.current?.focus({ preventScroll: true })}
     >
+      <svg class="handset-defs" aria-hidden="true" focusable="false">
+        <clipPath id="screen-bow" clipPathUnits="objectBoundingBox">
+          <path d="M0.07 0 H0.93 C1.01 0.07 1.03 0.24 1.03 0.5 C1.03 0.76 1.01 0.93 0.93 1 H0.07 C-0.01 0.93 -0.03 0.76 -0.03 0.5 C-0.03 0.24 -0.01 0.07 0.07 0 Z" />
+        </clipPath>
+      </svg>
       <div class="handset-rail left" aria-hidden="true" />
       <div class="handset-rail right" aria-hidden="true" />
 
@@ -191,38 +204,46 @@ export function Phone() {
       </div>
 
       <div class="handset-controls">
-        <button type="button" class="ctrl-key" aria-label={softLeft} onClick={() => handleKey('ok')}>
-          <span class="power-mark" aria-hidden="true" />
-        </button>
-        <button type="button" class="ctrl-key navi-key" aria-label="Select" onClick={() => handleKey('ok')}>
-          <span class="navi-dash" aria-hidden="true" />
-        </button>
-        <button type="button" class="ctrl-key" aria-label="Up" onClick={() => handleKey('up')}>
-          <span class="chev up" aria-hidden="true" />
-        </button>
-        <button type="button" class="ctrl-key" aria-label="Back" onClick={() => handleKey('back')}>
-          C
-        </button>
-        <button type="button" class="ctrl-key" aria-label="Down" onClick={() => handleKey('down')}>
-          <span class="chev down" aria-hidden="true" />
-        </button>
+        <div class="ctrl-col">
+          <button type="button" class="ctrl-key" aria-label={softLeft} onClick={() => handleKey('ok')}>
+            <span class="power-mark" aria-hidden="true" />
+          </button>
+          <button type="button" class="ctrl-key" aria-label="Back" onClick={() => handleKey('back')}>
+            C
+          </button>
+        </div>
+        <div class="navi-rocker">
+          <button type="button" class="rocker-part" aria-label="Up" onClick={() => handleKey('up')}>
+            <span class="chev up" aria-hidden="true" />
+          </button>
+          <button type="button" class="rocker-part rocker-ok" aria-label="Select" onClick={() => handleKey('ok')}>
+            <span class="navi-dash" aria-hidden="true" />
+          </button>
+          <button type="button" class="rocker-part" aria-label="Down" onClick={() => handleKey('down')}>
+            <span class="chev down" aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       <div class="handset-pad" role="group" aria-label="Keypad">
         {KEYS.map((row) => (
           <div class="pad-row" key={row.join('')}>
-            {row.map((key) => (
-              <button
-                key={key}
-                type="button"
-                class={'pad-key' + (key === '3' || key === '6' || key === '9' || key === '#' ? ' flip' : '')}
-                aria-label={key === '*' ? 'Back' : key === '#' ? 'Sound' : `Key ${key}`}
-                onClick={() => handleKey(key)}
-              >
-                <span class="pad-digit">{key}</span>
-                {KEY_HINT[key] && <span class="pad-letters">{KEY_HINT[key]}</span>}
-              </button>
-            ))}
+            {row.map((key) => {
+              const face = KEY_FACE[key];
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  class={'pad-key' + (face.left ? ' legend-left' : '') + (key === '*' || key === '#' || face.left ? ' spread' : '')}
+                  aria-label={key === '*' ? 'Back' : key === '#' ? 'Sound' : `Key ${key}`}
+                  onClick={() => handleKey(key)}
+                >
+                  {face.left && <span class="pad-letters">{face.left}</span>}
+                  <span class="pad-digit">{key}</span>
+                  {face.right && <span class="pad-letters">{face.right}</span>}
+                </button>
+              );
+            })}
           </div>
         ))}
       </div>
