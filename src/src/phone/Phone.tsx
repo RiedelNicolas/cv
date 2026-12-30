@@ -141,7 +141,7 @@ export function Phone() {
     >
       <svg class="handset-defs" aria-hidden="true" focusable="false">
         <clipPath id="screen-bow" clipPathUnits="objectBoundingBox">
-          <path d="M0.08 0 H0.92 C1.02 0.06 1.05 0.22 1.05 0.5 C1.05 0.78 1.02 0.94 0.92 1 H0.08 C-0.02 0.94 -0.05 0.78 -0.05 0.5 C-0.05 0.22 -0.02 0.06 0.08 0 Z" />
+          <path d="M0.13 0.035 Q0.50 0.005 0.87 0.035 C0.98 0.05 1 0.18 1 0.5 C1 0.82 0.98 0.95 0.87 0.965 Q0.50 0.995 0.13 0.965 C0.02 0.95 0 0.82 0 0.5 C0 0.18 0.02 0.05 0.13 0.035 Z" />
         </clipPath>
       </svg>
       <div class="handset-rail left" aria-hidden="true" />
@@ -204,25 +204,21 @@ export function Phone() {
       </div>
 
       <div class="handset-controls">
-        <div class="ctrl-col">
-          <button type="button" class="ctrl-key" aria-label={softLeft} onClick={() => handleKey('ok')}>
-            <span class="power-mark" aria-hidden="true" />
-          </button>
-          <button type="button" class="ctrl-key" aria-label="Back" onClick={() => handleKey('back')}>
-            C
-          </button>
-        </div>
-        <div class="navi-rocker">
-          <button type="button" class="rocker-part" aria-label="Up" onClick={() => handleKey('up')}>
-            <span class="chev up" aria-hidden="true" />
-          </button>
-          <button type="button" class="rocker-part rocker-ok" aria-label="Select" onClick={() => handleKey('ok')}>
-            <span class="navi-dash" aria-hidden="true" />
-          </button>
-          <button type="button" class="rocker-part" aria-label="Down" onClick={() => handleKey('down')}>
-            <span class="chev down" aria-hidden="true" />
-          </button>
-        </div>
+        <button type="button" class="ctrl-key" aria-label={softLeft} onClick={() => handleKey('ok')}>
+          <span class="power-mark" aria-hidden="true" />
+        </button>
+        <button type="button" class="ctrl-key navi-key" aria-label="Select" onClick={() => handleKey('ok')}>
+          <span class="navi-dash" aria-hidden="true" />
+        </button>
+        <button type="button" class="ctrl-key" aria-label="Up" onClick={() => handleKey('up')}>
+          <span class="chev up" aria-hidden="true" />
+        </button>
+        <button type="button" class="ctrl-key" aria-label="Back" onClick={() => handleKey('back')}>
+          C
+        </button>
+        <button type="button" class="ctrl-key" aria-label="Down" onClick={() => handleKey('down')}>
+          <span class="chev down" aria-hidden="true" />
+        </button>
       </div>
 
       <div class="handset-pad" role="group" aria-label="Keypad">
@@ -234,7 +230,7 @@ export function Phone() {
                 <button
                   key={key}
                   type="button"
-                  class={'pad-key' + (face.left ? ' legend-left' : '') + (key === '*' || key === '#' || face.left ? ' spread' : '')}
+                  class={'pad-key' + (face.left ? ' legend-left' : '') + (key === '*' || key === '#' ? ' spread' : '')}
                   aria-label={key === '*' ? 'Back' : key === '#' ? 'Sound' : `Key ${key}`}
                   onClick={() => handleKey(key)}
                 >
