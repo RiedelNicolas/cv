@@ -22,9 +22,10 @@ const KEYS = [
 ] as const;
 
 const KEY_HINT: Record<string, string> = {
+  '1': 'oo',
   '2': 'abc', '3': 'def', '4': 'ghi', '5': 'jkl',
   '6': 'mno', '7': 'pqrs', '8': 'tuv', '9': 'wxyz',
-  '*': '+', '0': '␣', '#': '♪',
+  '*': '+', '0': '␣', '#': '⌂',
 };
 
 function mapKeyboard(event: KeyboardEvent): string | null {
@@ -191,9 +192,7 @@ export function Phone() {
 
       <div class="handset-controls">
         <button type="button" class="ctrl-key" aria-label={softLeft} onClick={() => handleKey('ok')}>
-          <svg class="call-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6.6 3.2c.7-.3 1.5 0 1.8.7l1.2 2.7c.3.6.1 1.4-.4 1.8L8 9.6c.8 2.2 2.5 3.9 4.7 4.7l1.2-1.2c.4-.5 1.2-.7 1.8-.4l2.7 1.2c.7.3 1 1.1.7 1.8l-.8 1.8c-.3.7-1 1.1-1.8 1C9.8 18.2 5.8 14.2 4.5 7.5c-.1-.8.3-1.5 1-1.8l1.1-.5z" />
-          </svg>
+          <span class="power-mark" aria-hidden="true" />
         </button>
         <button type="button" class="ctrl-key navi-key" aria-label="Select" onClick={() => handleKey('ok')}>
           <span class="navi-dash" aria-hidden="true" />
