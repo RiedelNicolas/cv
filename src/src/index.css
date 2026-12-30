@@ -103,7 +103,7 @@ body {
 }
 
 .phone-fallback {
-  width: 268px;
+  width: 248px;
   min-height: 240px;
   display: grid;
   place-items: center;
@@ -259,7 +259,7 @@ a:focus-visible {
   }
 
   .phone-fallback {
-    width: min(268px, 100%);
+    width: min(248px, 100%);
     margin: 0 auto;
   }
 }

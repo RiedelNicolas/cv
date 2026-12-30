@@ -130,13 +130,16 @@ export function Phone() {
       aria-label="Pixel phone. Use the keypad, or the keyboard after focusing the phone."
       onPointerDown={() => rootRef.current?.focus({ preventScroll: true })}
     >
-      <div class="handset-grip left" aria-hidden="true" />
-      <div class="handset-grip right" aria-hidden="true" />
+      <div class="handset-rail left" aria-hidden="true" />
+      <div class="handset-rail right" aria-hidden="true" />
 
+      <div class="handset-face">
       <div class="handset-ear" aria-hidden="true">
-        <span /><span /><span /><span />
+        <span class="ear-slot" />
+        <span class="ear-slot" />
       </div>
 
+      <div class="screen-bezel">
       <div class="handset-screen">
         <div class="lcd-chrome" aria-hidden="true">
           <span class="lcd-signal">▮▮▯</span>
@@ -184,28 +187,25 @@ export function Phone() {
           <span>{softRight}</span>
         </div>
       </div>
+      </div>
 
-      <div class="handset-nav">
-        <button
-          type="button"
-          class="soft-key"
-          aria-label={softLeft}
-          onClick={() => handleKey('ok')}
-        >
-          {softLeft}
+      <div class="handset-controls">
+        <button type="button" class="ctrl-key" aria-label={softLeft} onClick={() => handleKey('ok')}>
+          <svg class="call-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.6 3.2c.7-.3 1.5 0 1.8.7l1.2 2.7c.3.6.1 1.4-.4 1.8L8 9.6c.8 2.2 2.5 3.9 4.7 4.7l1.2-1.2c.4-.5 1.2-.7 1.8-.4l2.7 1.2c.7.3 1 1.1.7 1.8l-.8 1.8c-.3.7-1 1.1-1.8 1C9.8 18.2 5.8 14.2 4.5 7.5c-.1-.8.3-1.5 1-1.8l1.1-.5z" />
+          </svg>
         </button>
-        <div class="navi" role="group" aria-label="Scroll key">
-          <button type="button" class="navi-key" aria-label="Up" onClick={() => handleKey('up')}>▲</button>
-          <button type="button" class="navi-key navi-ok" aria-label="Select" onClick={() => handleKey('ok')} />
-          <button type="button" class="navi-key" aria-label="Down" onClick={() => handleKey('down')}>▼</button>
-        </div>
-        <button
-          type="button"
-          class="soft-key"
-          aria-label={softRight}
-          onClick={() => handleKey(view === 'home' ? '#' : 'back')}
-        >
-          {softRight}
+        <button type="button" class="ctrl-key navi-key" aria-label="Select" onClick={() => handleKey('ok')}>
+          <span class="navi-dash" aria-hidden="true" />
+        </button>
+        <button type="button" class="ctrl-key" aria-label="Up" onClick={() => handleKey('up')}>
+          <span class="chev up" aria-hidden="true" />
+        </button>
+        <button type="button" class="ctrl-key" aria-label="Back" onClick={() => handleKey('back')}>
+          C
+        </button>
+        <button type="button" class="ctrl-key" aria-label="Down" onClick={() => handleKey('down')}>
+          <span class="chev down" aria-hidden="true" />
         </button>
       </div>
 
@@ -216,7 +216,7 @@ export function Phone() {
               <button
                 key={key}
                 type="button"
-                class="pad-key"
+                class={'pad-key' + (key === '3' || key === '6' || key === '9' || key === '#' ? ' flip' : '')}
                 aria-label={key === '*' ? 'Back' : key === '#' ? 'Sound' : `Key ${key}`}
                 onClick={() => handleKey(key)}
               >
@@ -226,6 +226,7 @@ export function Phone() {
             ))}
           </div>
         ))}
+      </div>
       </div>
     </div>
   );
