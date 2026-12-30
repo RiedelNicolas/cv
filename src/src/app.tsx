@@ -1,13 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
+import { experience, profile } from './experience';
 import { PhoneMount } from './phone/PhoneMount';
 import './index.css';
-
-const experience = [
-  { role: 'Mobile Engineer', company: 'Mendel', dates: 'Nov 2024 – Present' },
-  { role: 'Software Developer', company: 'Creative Coefficient', dates: 'Jun 2022 – Nov 2024' },
-  { role: 'Software Developer', company: 'Tecnología y Desarrollo Informático', dates: 'Sept 2021 – Jun 2022' },
-  { role: 'Teaching Assistant', company: 'University of Buenos Aires (UBA)', dates: 'Aug 2018 – Present' },
-];
 
 type Theme = 'light' | 'dark';
 
@@ -61,8 +55,8 @@ export function App() {
     <div className="shell">
       <main className="page">
         <header className="intro">
-          <h1>Nicolás Riedel</h1>
-          <p className="muted">Software Engineer · Buenos Aires, Argentina</p>
+          <h1>{profile.name}</h1>
+          <p className="muted">{profile.title} · Buenos Aires, Argentina</p>
           <div className="links-row">
             <nav className="links" aria-label="Contact">
               <a href="https://www.linkedin.com/in/nariedel/" target="_blank" rel="noopener noreferrer">LinkedIn</a>

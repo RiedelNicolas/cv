@@ -218,6 +218,57 @@
   outline-offset: 0;
 }
 
+.lcd-cv {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.15;
+}
+
+.lcd-cv-name {
+  font-size: 13px;
+  line-height: 1.1;
+}
+
+.lcd-cv-dates {
+  margin-top: 2px;
+}
+
+.lcd-cv div {
+  overflow-wrap: anywhere;
+}
+
+.lcd-repo {
+  display: block;
+  width: 100%;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.1;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.lcd-repo:focus-visible {
+  outline: 1px solid var(--lcd-fg);
+  outline-offset: 0;
+}
+
+.lcd-desc {
+  margin-top: 2px;
+  color: var(--lcd-dim);
+  font-size: 11px;
+  line-height: 1.05;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
 .lcd-code {
   margin: 1px 0;
   font: inherit;
