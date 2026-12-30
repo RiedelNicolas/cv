@@ -48,11 +48,67 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+.shell {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 48px;
+  padding: 96px 24px 80px;
+}
+
 .page {
   box-sizing: content-box;
   max-width: 65ch;
-  margin: 0 auto;
-  padding: 96px 24px 80px;
+  margin: 0;
+  padding: 0;
+  flex: 0 1 65ch;
+  min-width: 0;
+}
+
+.phone-dock {
+  flex: 0 0 auto;
+  position: sticky;
+  top: 48px;
+  padding-top: 8px;
+}
+
+.phone-dock.is-narrow {
+  position: static;
+  width: min(100%, 320px);
+  margin: 8px auto 0;
+  padding-top: 0;
+}
+
+.phone-open {
+  display: block;
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--text);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.phone-open:hover,
+.phone-open:focus-visible {
+  background: var(--hover-bg);
+}
+
+.phone-open:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.phone-fallback {
+  width: 292px;
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  border: 3px solid var(--rule);
 }
 
 h1,
@@ -189,12 +245,31 @@ a:focus-visible {
   background-color: var(--hover-bg);
 }
 
+@media (max-width: 900px) {
+  .shell {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 72px 24px 64px;
+  }
+
+  .page {
+    max-width: 65ch;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .phone-fallback {
+    width: min(292px, 100%);
+    margin: 0 auto;
+  }
+}
+
 @media (max-width: 480px) {
   h1 {
     font-size: 1.5rem;
   }
 
-  .page {
+  .shell {
     padding: 56px 20px 56px;
   }
 
