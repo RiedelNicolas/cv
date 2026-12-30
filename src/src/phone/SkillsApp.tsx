@@ -2,7 +2,6 @@ import { useEffect, useState } from 'preact/hooks';
 
 type Entry = {
   name: string;
-  line: string;
   url?: string;
 };
 
@@ -13,25 +12,13 @@ type Props = {
 const LINKEDIN = 'https://www.linkedin.com/in/nariedel/';
 
 const ENTRIES: Entry[] = [
-  { name: 'React Native', line: 'Mendel, CV page' },
-  { name: 'Java Spring Boot', line: 'Mendel, CV page' },
-  { name: 'TypeScript', line: 'Creative Coefficient' },
-  { name: 'React', line: 'Creative Coefficient' },
-  { name: 'Node.js', line: 'Creative Coefficient' },
-  { name: 'Oracle SQL', line: 'CV PDF' },
-  { name: 'Oracle Forms', line: 'CV PDF' },
-  { name: 'CI/CD', line: 'Mendel, CV PDF' },
-  { name: 'OTA updates', line: 'Mendel, CV PDF' },
-  { name: 'Automated testing', line: 'Mendel, CV PDF' },
-  { name: 'Google Analytics', line: 'Mendel, CV PDF' },
-  { name: 'Agile', line: 'Creative Coefficient' },
-  { name: 'Full-stack', line: 'CV page and CV PDF' },
-  { name: 'Spanish (native)', line: 'Languages, CV page' },
-  { name: 'English (C1)', line: 'Languages, CV page' },
-  { name: 'LinkedIn', line: 'linkedin.com/in/nariedel', url: LINKEDIN },
+  { name: 'AI first' },
+  { name: 'agentic programming' },
+  { name: 'product ownership' },
+  { name: 'software engineer' },
+  { name: 'full stack' },
+  { name: 'LinkedIn', url: LINKEDIN },
 ];
-
-const VISIBLE = 4;
 
 function openLinkedIn() {
   window.open(LINKEDIN, '_blank', 'noopener,noreferrer');
@@ -40,11 +27,6 @@ function openLinkedIn() {
 export function SkillsApp({ onKeyRef }: Props) {
   const [selected, setSelected] = useState(0);
   const entry = ENTRIES[selected];
-  const windowStart = Math.min(
-    Math.max(0, selected - 1),
-    Math.max(0, ENTRIES.length - VISIBLE),
-  );
-  const visible = ENTRIES.slice(windowStart, windowStart + VISIBLE);
 
   useEffect(() => {
     onKeyRef.current = (key: string) => {
@@ -58,28 +40,24 @@ export function SkillsApp({ onKeyRef }: Props) {
     <div class="lcd-app">
       <div class="lcd-title">SKILLS {selected + 1}/{ENTRIES.length}</div>
       <ul class="lcd-menu">
-        {visible.map((item, index) => {
-          const absolute = windowStart + index;
-          return (
-            <li key={item.name}>
-              <button
-                type="button"
-                class={absolute === selected ? 'sel' : ''}
-                onClick={() => {
-                  if (absolute === selected && item.url) {
-                    openLinkedIn();
-                    return;
-                  }
-                  setSelected(absolute);
-                }}
-              >
-                {absolute === selected ? '▸' : ' '} {item.name}
-              </button>
-            </li>
-          );
-        })}
+        {ENTRIES.map((item, index) => (
+          <li key={item.name}>
+            <button
+              type="button"
+              class={index === selected ? 'sel' : ''}
+              onClick={() => {
+                if (index === selected && item.url) {
+                  openLinkedIn();
+                  return;
+                }
+                setSelected(index);
+              }}
+            >
+              {index === selected ? '▸' : ' '} {item.name}
+            </button>
+          </li>
+        ))}
       </ul>
-      <div class="lcd-desc">{entry.line}</div>
     </div>
   );
 }
