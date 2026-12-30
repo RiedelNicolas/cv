@@ -141,7 +141,7 @@ export function Phone() {
     >
       <svg class="handset-defs" aria-hidden="true" focusable="false">
         <clipPath id="screen-bow" clipPathUnits="objectBoundingBox">
-          <path d="M0.07 0 H0.93 C1.01 0.07 1.03 0.24 1.03 0.5 C1.03 0.76 1.01 0.93 0.93 1 H0.07 C-0.01 0.93 -0.03 0.76 -0.03 0.5 C-0.03 0.24 -0.01 0.07 0.07 0 Z" />
+          <path d="M0.08 0 H0.92 C1.02 0.06 1.05 0.22 1.05 0.5 C1.05 0.78 1.02 0.94 0.92 1 H0.08 C-0.02 0.94 -0.05 0.78 -0.05 0.5 C-0.05 0.22 -0.02 0.06 0.08 0 Z" />
         </clipPath>
       </svg>
       <div class="handset-rail left" aria-hidden="true" />
