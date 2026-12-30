@@ -123,18 +123,21 @@ export function Phone() {
 
   return (
     <div
-      class={'nokia' + (reducedMotion ? ' reduce-motion' : '')}
+      class={'handset' + (reducedMotion ? ' reduce-motion' : '')}
       ref={rootRef}
       tabIndex={0}
       role="application"
       aria-label="Pixel phone. Use the keypad, or the keyboard after focusing the phone."
       onPointerDown={() => rootRef.current?.focus({ preventScroll: true })}
     >
-      <div class="nokia-ear" aria-hidden="true">
-        <span /><span /><span /><span /><span />
+      <div class="handset-grip left" aria-hidden="true" />
+      <div class="handset-grip right" aria-hidden="true" />
+
+      <div class="handset-ear" aria-hidden="true">
+        <span /><span /><span /><span />
       </div>
 
-      <div class="nokia-screen">
+      <div class="handset-screen">
         <div class="lcd-chrome" aria-hidden="true">
           <span class="lcd-signal">▮▮▯</span>
           <span class="lcd-clock">NR</span>
@@ -182,29 +185,31 @@ export function Phone() {
         </div>
       </div>
 
-      <div class="nokia-nav">
-        <button type="button" class="soft-key" onClick={() => handleKey(view === 'home' ? 'ok' : 'ok')}>
+      <div class="handset-nav">
+        <button
+          type="button"
+          class="soft-key"
+          aria-label={softLeft}
+          onClick={() => handleKey('ok')}
+        >
           {softLeft}
         </button>
-        <div class="d-pad">
-          <button type="button" class="nav-key up" aria-label="Up" onClick={() => handleKey('up')}>▲</button>
-          <div class="d-mid">
-            <button type="button" class="nav-key" aria-label="Left" onClick={() => handleKey('left')}>◀</button>
-            <button type="button" class="nav-key ok" aria-label="OK" onClick={() => handleKey('ok')}>●</button>
-            <button type="button" class="nav-key" aria-label="Right" onClick={() => handleKey('right')}>▶</button>
-          </div>
-          <button type="button" class="nav-key down" aria-label="Down" onClick={() => handleKey('down')}>▼</button>
+        <div class="navi" role="group" aria-label="Scroll key">
+          <button type="button" class="navi-key" aria-label="Up" onClick={() => handleKey('up')}>▲</button>
+          <button type="button" class="navi-key navi-ok" aria-label="Select" onClick={() => handleKey('ok')} />
+          <button type="button" class="navi-key" aria-label="Down" onClick={() => handleKey('down')}>▼</button>
         </div>
         <button
           type="button"
           class="soft-key"
+          aria-label={softRight}
           onClick={() => handleKey(view === 'home' ? '#' : 'back')}
         >
           {softRight}
         </button>
       </div>
 
-      <div class="nokia-pad" role="group" aria-label="Keypad">
+      <div class="handset-pad" role="group" aria-label="Keypad">
         {KEYS.map((row) => (
           <div class="pad-row" key={row.join('')}>
             {row.map((key) => (
