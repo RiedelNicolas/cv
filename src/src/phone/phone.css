@@ -259,14 +259,10 @@
 }
 
 .lcd-desc {
-  margin-top: 2px;
+  margin-top: auto;
   color: var(--lcd-dim);
   font-size: 11px;
   line-height: 1.05;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
 }
 
 .lcd-code {

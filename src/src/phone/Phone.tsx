@@ -10,7 +10,7 @@ type View = 'home' | 'cv' | 'projects' | 'snake';
 
 const APPS: { id: Exclude<View, 'home'>; label: string; key: string }[] = [
   { id: 'cv', label: 'CV', key: '1' },
-  { id: 'projects', label: 'GitHub', key: '2' },
+  { id: 'projects', label: 'Projects', key: '2' },
   { id: 'snake', label: 'Snake', key: '3' },
 ];
 
