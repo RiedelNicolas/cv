@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import { CvApp } from './CvApp';
-import { ProjectsApp } from './ProjectsApp';
+import { SkillsApp } from './SkillsApp';
 import { SnakeApp } from './SnakeApp';
 import { beep, keyTone } from './sound';
 import { useMedia } from './useMedia';
 import './phone.css';
 
-type View = 'home' | 'cv' | 'projects' | 'snake';
+type View = 'home' | 'cv' | 'skills' | 'snake';
 
 const APPS: { id: Exclude<View, 'home'>; label: string; key: string }[] = [
   { id: 'cv', label: 'CV', key: '1' },
-  { id: 'projects', label: 'Projects', key: '2' },
+  { id: 'skills', label: 'Skills', key: '2' },
   { id: 'snake', label: 'Snake', key: '3' },
 ];
 
@@ -127,7 +127,7 @@ export function Phone() {
     if (soundOn) beep(freq, 60, 0.035);
   }, [soundOn]);
 
-  const softLeft = view === 'home' ? 'Open' : view === 'projects' ? 'Open' : 'OK';
+  const softLeft = view === 'home' ? 'Open' : view === 'skills' ? 'Open' : 'OK';
   const softRight = view === 'home' ? (soundOn ? 'Mute' : 'Sound') : 'Back';
 
   return (
@@ -189,7 +189,7 @@ export function Phone() {
             </div>
           )}
           {view === 'cv' && <CvApp onKeyRef={appKey} />}
-          {view === 'projects' && <ProjectsApp onKeyRef={appKey} />}
+          {view === 'skills' && <SkillsApp onKeyRef={appKey} />}
           {view === 'snake' && (
             <SnakeApp
               reducedMotion={reducedMotion}
